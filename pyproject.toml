@@ -1,0 +1,33 @@
+[project]
+name = "foodcls"
+version = "0.1.0"
+description = "Predict food categories from ingredients and nutrition facts (Open Food Facts)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Gustavo Fraga Apellaniz" }]
+dependencies = [
+    "duckdb>=1.1",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "torch>=2.3",
+    "pyyaml>=6",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::UserWarning", "ignore::sklearn.exceptions.ConvergenceWarning"]

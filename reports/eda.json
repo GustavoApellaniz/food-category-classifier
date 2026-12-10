@@ -1,0 +1,39 @@
+{
+ "eda": {
+  "rows": 202954,
+  "splits": {
+   "train": 139548,
+   "test": 32161,
+   "val": 31245
+  },
+  "brands": 84824,
+  "group_1_classes": 10,
+  "group_2_classes": 40,
+  "missing_share": {
+   "n_energy_kcal": 0.059,
+   "n_fat": 0.056,
+   "n_saturated_fat": 0.103,
+   "n_carbohydrates": 0.058,
+   "n_sugars": 0.079,
+   "n_fiber": 0.278,
+   "n_proteins": 0.056,
+   "n_salt": 0.076
+  },
+  "top_languages": {
+   "en": 0.425,
+   "fr": 0.307,
+   "de": 0.094,
+   "es": 0.049,
+   "it": 0.029,
+   "nl": 0.023
+  },
+  "top_countries": {
+   "en:france": 0.296,
+   "en:united-states": 0.289,
+   "en:germany": 0.089,
+   "en:united-kingdom": 0.037,
+   "en:spain": 0.031,
+   "en:belgium": 0.025
+  }
+ }
+}

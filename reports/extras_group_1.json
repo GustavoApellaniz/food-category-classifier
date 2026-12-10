@@ -1,0 +1,78 @@
+{
+ "torch_both_test_ece": 0.01852212811761051,
+ "torch_both_per_class": {
+  "baby-foods-and-milks": {
+   "precision": 0.503448275862069,
+   "recall": 0.6886792452830188,
+   "f1-score": 0.5816733067729084,
+   "support": 106.0
+  },
+  "beverages": {
+   "precision": 0.9545759677780264,
+   "recall": 0.9347063978965819,
+   "f1-score": 0.9445366987711724,
+   "support": 4564.0
+  },
+  "cereals-and-potatoes": {
+   "precision": 0.8707027027027027,
+   "recall": 0.8513742071881607,
+   "f1-score": 0.8609299839657937,
+   "support": 4730.0
+  },
+  "composite-foods": {
+   "precision": 0.7826714801444044,
+   "recall": 0.8218347232752085,
+   "f1-score": 0.8017751479289941,
+   "support": 2638.0
+  },
+  "fats-and-sauces": {
+   "precision": 0.8994293865905849,
+   "recall": 0.901036084315827,
+   "f1-score": 0.9002320185614849,
+   "support": 2799.0
+  },
+  "fish-meat-eggs": {
+   "precision": 0.943373125191307,
+   "recall": 0.9305555555555556,
+   "f1-score": 0.9369205046359629,
+   "support": 3312.0
+  },
+  "fruits-and-vegetables": {
+   "precision": 0.8245299910474485,
+   "recall": 0.8075405523893029,
+   "f1-score": 0.8159468438538205,
+   "support": 2281.0
+  },
+  "milk-and-dairy-products": {
+   "precision": 0.9217054263565891,
+   "recall": 0.9434012166093626,
+   "f1-score": 0.932427133708012,
+   "support": 3781.0
+  },
+  "salty-snacks": {
+   "precision": 0.6613924050632911,
+   "recall": 0.7916666666666666,
+   "f1-score": 0.7206896551724138,
+   "support": 1320.0
+  },
+  "sugary-snacks": {
+   "precision": 0.9454431764889792,
+   "recall": 0.9122171945701357,
+   "f1-score": 0.9285330467490597,
+   "support": 6630.0
+  },
+  "accuracy": 0.8905195733963496,
+  "macro avg": {
+   "precision": 0.8307271937225401,
+   "recall": 0.8583011843749822,
+   "f1-score": 0.8423664340119622,
+   "support": 32161.0
+  },
+  "weighted avg": {
+   "precision": 0.8936961968758634,
+   "recall": 0.8905195733963496,
+   "f1-score": 0.8916638427774872,
+   "support": 32161.0
+  }
+ }
+}

@@ -1,0 +1,31 @@
+# Every experiment is scored on the validation set. The test set is scored
+# once, at the end, for the same list of runs (no model selection on test).
+data: data/processed/products.parquet
+targets: [group_1, group_2]
+seeds: [0, 1, 2]
+
+sklearn:
+  - {model: majority, inputs: both}
+  - {model: hgb, inputs: nutrients}
+  - {model: logreg, inputs: nutrients}
+  - {model: logreg, inputs: text}
+  - {model: logreg, inputs: both}
+
+torch:
+  # Same architecture, three input choices: the ablation.
+  - {inputs: nutrients}
+  - {inputs: text}
+  - {inputs: both}
+
+torch_defaults:
+  buckets: 524288        # 2^19 hashed text features
+  emb_dim: 64
+  char_ngrams: [3, 5]
+  hidden: 64
+  dropout: 0.2
+  lr: 0.003
+  weight_decay: 0.0001
+  batch_size: 256
+  max_epochs: 15
+  patience: 3
+  class_weighted: true
