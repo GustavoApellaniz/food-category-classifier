@@ -33,9 +33,9 @@ French PNNS groups). Licence: ODbL / Database Contents Licence.
 | Target | Macro-F1 | Accuracy |
 |---|---|---|
 | 10 food groups (`group_1`) | 0.842 ± 0.001 | 0.890 |
-<!-- GROUP2_CARD -->
+| 40 food sub-groups (`group_2`) | 0.746 ± 0.001 | 0.835 |
 
-Calibration (`group_1`): expected calibration error 0.019. Weakest class: baby foods
+Calibration: expected calibration error 0.019 (`group_1`) and 0.039 (`group_2`). Weakest class: baby foods
 and milks (F1 0.58, 106 test products). Strongest: beverages (F1 0.95).
 
 ## Known limitations and biases

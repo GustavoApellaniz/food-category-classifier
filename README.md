@@ -51,7 +51,18 @@ so it ran once.
 | TF-IDF + LogisticRegression | text + nutrients | 1 | 0.834 | 0.836 | 0.877 |
 | **PyTorch fusion** | **text + nutrients** | 3 | **0.851 ± 0.000** | **0.842 ± 0.001** | **0.890** |
 
-<!-- GROUP2 -->
+### Food sub-group, 40 classes (`group_2`)
+
+| Model | Inputs | Runs | Val macro-F1 | Test macro-F1 | Test accuracy |
+|---|---|---|---|---|---|
+| Majority class | – | 1 | 0.004 | 0.004 | 0.090 |
+| LogisticRegression | nutrients | 1 | 0.343 | 0.348 | 0.414 |
+| PyTorch MLP | nutrients | 3 | 0.458 ± 0.008 | 0.465 ± 0.007 | 0.551 |
+| HistGradientBoosting | nutrients | 3 | 0.523 ± 0.000 | 0.533 ± 0.002 | 0.626 |
+| PyTorch fastText-style | text | 3 | 0.731 ± 0.005 | 0.730 ± 0.002 | 0.817 |
+| TF-IDF + LogisticRegression | text | 1 | 0.731 | 0.735 | 0.812 |
+| TF-IDF + LogisticRegression | text + nutrients | 1 | 0.738 | 0.737 | 0.815 |
+| **PyTorch fusion** | **text + nutrients** | 3 | **0.752 ± 0.001** | **0.746 ± 0.001** | **0.835** |
 
 ![Confusion matrix of the PyTorch fusion model on the test set](reports/figures/confusion_group_1_torch_both.png)
 
@@ -122,8 +133,9 @@ confidence is a cheap way to find products to fix in the database.
 - **The text carries the signal.** Adding nutrients to text helps, but text alone gets
   ~98 % of the final score.
 - **A neural model is not automatically better.** The fusion model beats a well-built
-  TF-IDF baseline by only +0.006 macro-F1 on test (0.842 vs 0.836): real and stable
-  across seeds, but small. Without the baseline, that gap would be invisible.
+  TF-IDF baseline by only +0.006 macro-F1 on test with 10 classes (0.842 vs 0.836)
+  and +0.009 with 40 classes (0.746 vs 0.737): stable across seeds, but small.
+  Without the baseline, that gap would be invisible.
 - **Validation and test differ by about 0.01** for the PyTorch models and not for
   logistic regression. Early stopping on validation makes the validation score
   slightly optimistic; the test score is the one to quote.
@@ -140,10 +152,16 @@ confidence is a cheap way to find products to fix in the database.
 - Only products that already have a food group are used. Products without one may be
   harder (less complete data), so the test score may be optimistic for the products
   that most need a prediction.
+- With 40 classes, three sub-groups are almost empty after filtering (fruit nectars,
+  waters, fruit juices: fewer than 10 test products each, F1 between 0 and 0.14).
+  They pull the 40-class macro-F1 down and their per-class scores are mostly noise.
+  Why so few juices keep both an ingredient list and two food-group levels is
+  still an open question.
 - Alcoholic beverages have no second-level group in Open Food Facts, so the filter
   (two levels required) drops them.
 - No hyperparameter search beyond a few manual trials; the numbers are a solid
-  baseline, not a tuned state of the art.
+  baseline, not a tuned state of the art. With 40 classes, several PyTorch runs
+  were still improving when they hit the 15-epoch cap.
 - I reviewed 50 errors once, alone. A second annotator would make the verdicts more
   reliable.
 
